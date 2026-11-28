@@ -2,7 +2,7 @@
 
 Agent skills, one per subfolder in `skills/`.
 
-> 208 skills. Exported from a Hermes Agent skill profile (user skills, excluding the skills bundled with the Hermes distribution).
+> 209 skills. Exported from a Hermes Agent skill profile (user skills, excluding the skills bundled with the Hermes distribution).
 
 ## Skills
 
@@ -56,6 +56,7 @@ Agent skills, one per subfolder in `skills/`.
 - [emails](skills/emails/SKILL.md) — When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: w...
 - [events](skills/events/SKILL.md) — When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money: webinars, conference...
 - [free-tools](skills/free-tools/SKILL.md) — When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building or which one to pick: calcul...
+- [gemini-neon-swarm](skills/gemini-neon-swarm/SKILL.md) — Set up a Gemini 4 Neon agent swarm harness and cost model.
 - [github-auth](skills/github-auth/SKILL.md) — GitHub auth setup: HTTPS tokens, SSH keys, gh CLI login.
 - [github-code-review](skills/github-code-review/SKILL.md) — Review PRs: diffs, inline comments via gh or REST.
 - [github-issue-to-pr](skills/github-issue-to-pr/SKILL.md) — Carry a GitHub issue to a verified PR with honest CI state.
