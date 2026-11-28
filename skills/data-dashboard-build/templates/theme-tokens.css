@@ -1,0 +1,131 @@
+/*
+ * templates/theme-tokens.css — two skins, one component tree.
+ *
+ * Tailwind v4 CSS-first tokens: each skin is a block of CSS variables keyed on
+ * html[data-theme]; `@theme inline` maps them to utilities (bg-panel, text-ink,
+ * border-line …) so the same class names render either skin. Charts read the
+ * same variables at render time — never hardcode hex in chart options.
+ *
+ * Ship a boot script in <head> that sets data-theme before first paint, and
+ * expose the switch to users as an icon-only dark/light toggle
+ * (templates/theme-toggle.tsx) — skin names stay out of the rendered copy.
+ */
+
+[data-theme="dark"] {
+  --bg: #0a0c11;
+  --panel: #12161e;
+  --panel-2: #171c26;
+  --line: #262e3b;
+  --text: #e8edf5;
+  --text-dim: #9ba7b8;
+  --text-faint: #6b7686;
+  --primary: #60a5fa;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --chart-1: #60a5fa;
+  --chart-2: #a78bfa;
+  --chart-3: #4ade80;
+  --chart-4: #fbbf24;
+  --chart-5: #f87171;
+  --chart-6: #22d3ee;
+  --grid-line: #1e2530;
+  --radius: 6px;
+  /* texture: a 4px dot grid reads as "dithered" without any image asset */
+  --skin-texture: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.055) 1px, transparent 0);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f7f7f9;
+  --panel: #ffffff;
+  --panel-2: #f2f2f5;
+  --line: #e6e6ec;
+  --text: #0d0d0f;
+  --text-dim: #52525c;
+  --text-faint: #8a8a95;
+  --primary: #ff3366;
+  --success: #16a34a;
+  --warning: #d99a00;
+  --danger: #e5484d;
+  --chart-1: #ff3366;
+  --chart-2: #00b4d8;
+  --chart-3: #16a34a;
+  --chart-4: #ffcc00;
+  --chart-5: #8b5cf6;
+  --chart-6: #ff7a00;
+  --grid-line: #ececf1;
+  --radius: 8px;
+  --skin-texture: none;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-ink: var(--text);
+  --color-ink-dim: var(--text-dim);
+  --color-ink-faint: var(--text-faint);
+  --color-primary: var(--primary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+body {
+  background-color: var(--bg);
+  background-image: var(--skin-texture);
+  background-size: 4px 4px;
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.panel {
+  background-color: var(--panel);
+  background-image: var(--skin-texture);
+  background-size: 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mono-label {
+  font-family: var(--font-code), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 11px;
+}
+
+/* motion: the light skin may animate entrances; the dark skin stays still.
+   Always gate on the skin AND prefers-reduced-motion. */
+[data-theme="light"] .anim-rise {
+  animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* VERIFY AFTER EVERY BUILD (this exact failure happened once):
+   grep -o 'data-theme' .next/static/chunks/*.css | wc -l   → must be > 0
+   If the built CSS lacks these blocks, Turbopack served a stale stylesheet —
+   `rm -rf .next node_modules/.cache` and rebuild; adding more CSS changes nothing. */
