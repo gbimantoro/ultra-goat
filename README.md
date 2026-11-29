@@ -211,6 +211,7 @@ Agent skills, one per subfolder in `skills/`.
 - [touchdesigner-mcp](skills/touchdesigner-mcp/SKILL.md) — Control TouchDesigner via twozero MCP.
 - [tweet-video-to-doc](skills/tweet-video-to-doc/SKILL.md) — Grab X video, subtitles and make a markdown summary doc.
 - [video](skills/video/SKILL.md) — When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI avatar, generated, or temp...
+- [video-editing](skills/video-editing/SKILL.md) — Video editor with 15 GitHub-sourced sub-skills: yt-dlp, Whisper, FFmpeg, ghost-editor, claude-shorts, Three.js, motion graphics, MotionClone, HyperFrames.
 - [weights-and-biases](skills/weights-and-biases/SKILL.md) — W&B: log ML experiments, sweeps, model registry, dashboards.
 - [whatsapp-mcp](skills/whatsapp-mcp/SKILL.md) — WhatsApp MCP server setup - Go bridge + Python MCP server for WhatsApp Web multidevice API
 - [xlsx](skills/xlsx/SKILL.md) — Create, read, edit Excel .xlsx workbooks and CSVs.
