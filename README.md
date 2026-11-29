@@ -2,7 +2,7 @@
 
 Agent skills, one per subfolder in `skills/`.
 
-> 209 skills. Exported from a Hermes Agent skill profile (user skills, excluding the skills bundled with the Hermes distribution).
+> 210 skills. Exported from a Hermes Agent skill profile (user skills, excluding the skills bundled with the Hermes distribution).
 
 ## Skills
 
