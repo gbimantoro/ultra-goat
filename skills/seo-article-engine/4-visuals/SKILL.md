@@ -5,7 +5,7 @@ description: Stage 4 of the SEO article engine. Generates the header image and i
 
 # Stage 4: Visuals (step 16)
 
-Output: `articles/<slug>/visuals/` and the draft with placeholders replaced.
+Inputs: `brief.md` (visual strategy), `draft.md`, and the visual and tool choices in `profile.md`. Output: `articles/<slug>/visuals/` and the draft with placeholders replaced. Match the brand colors and style in `profile.md`.
 
 16. **Generate each visual:**
     - Header and illustration images: call the image model API with the placeholder brief. If no API, write a design brief (`visuals/<id>.md`: purpose, layout, text, colors, size) for a design tool.

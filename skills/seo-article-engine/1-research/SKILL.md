@@ -1,22 +1,22 @@
 ---
 name: seo-article-research
-description: Stage 1 of the SEO article engine. From a seed keyword, gathers SEO metrics, the live SERP, competitor page structure, search intent and ranking format, content and visual gaps, internal data, and validates claims. Use before writing any SEO article.
+description: Stage 1 of the SEO article engine. From a seed keyword or goal, gathers SEO metrics (paid API or free sources), the live SERP, competitor structure, search intent and ranking format, content and visual gaps, internal data, and validates claims. Use before writing any SEO article.
 ---
 
 # Stage 1: Research (steps 1–9)
 
-Output: `articles/<slug>/research.md`. Run the steps in order.
+Inputs: `articles/profile.md`, the seed. Output: `articles/<slug>/research.md`. Run steps in order.
 
-1. **Seed:** take the topic, seed keyword, or goal. If it is a goal, propose 3 candidate keywords and let the user pick.
-2. **SEO data enrichment:** via the SEO API, get search volume, keyword difficulty, CPC, and related/long-tail keywords. Record the source and date. No API: use `../../seo-field-research` and mark values as estimates.
-3. **SERP snapshot:** save the top 10 results (rank, URL, title, snippet, SERP features such as People Also Ask, AI Overview, video) as of now. Save the raw copy to `serp-<date>.json`.
-4. **Competitor extraction:** for each ranking page, fetch and record H1–H3 outline, word count, media count, tables, FAQ, publish/update date, and author.
-5. **Intent and format:** classify intent (learn, compare, buy, do) and the dominant ranking format (guide, list, comparison table, tool, video). Say which format the article must match and why.
-6. **Content gaps:** list subtopics that most pages miss, cover thinly, or have outdated (old versions, prices, stats).
-7. **Visual gaps:** list the diagrams, tables, charts, and screenshots the ranking pages lack.
-8. **Internal research:** pull from the user's docs, past articles, call notes, and Search Console data (queries, impressions, position). Note existing pages that could rank for this keyword (cannibalization risk) and pages to link to.
-9. **External validation:** list every claim and number you plan to use with its source URL; open the source and confirm. Mark each as verified, unverified, or conflicting.
+1. **Seed.** Take the keyword, topic, or goal. If it is a goal or "suggest topics", build 5–10 candidate keywords by buyer stage and score them with [topic-selection](../references/topic-selection.md). Present the top 3 with reasons; the user picks. Confirm the funnel stage and primary reader action from `profile.md`.
+2. **SEO data enrichment.** With an SEO API: volume, difficulty, CPC, related and long-tail keywords, and trend; record source and date. Without one: follow [free-keyword-research](../references/free-keyword-research.md) (autocomplete, Trends, Search Console). Unmeasured values say "unknown".
+3. **SERP snapshot.** Save the top 10 (rank, URL, title, snippet) plus SERP features (People Also Ask, AI Overview, video, forums) with the date to `serp-<date>.json`. If blocked, write "SERP not checked" and ask for a manual copy.
+4. **Competitor extraction.** For each ranking page: H1–H3 outline, word count, media, tables, FAQ, update date, author.
+5. **Intent and format.** Classify intent (learn, compare, buy, do) and the dominant format (guide, list, comparison, tool, video). State which format to match. Draft the title pattern to use (see [onpage-checklist](../references/onpage-checklist.md)).
+6. **Content gaps.** Subtopics missing, thin, or outdated across pages. **Information-gain gate:** write one sentence on what this article will add that no top result has. If you cannot, say so and recommend a different keyword or angle.
+7. **Visual gaps.** Diagrams, tables, charts, and screenshots the ranking pages lack.
+8. **Internal research.** User docs, past articles, call notes, Search Console queries. Find existing pages that could cannibalize the keyword and pages to link to and from.
+9. **External validation.** List every claim and number you may use with its source URL. Open each source; mark verified, unverified, or conflicting. Also check how AI answers (Google AI Overviews, ChatGPT, Perplexity) answer the query and which sources they cite.
 
 ## Done when
 
-`research.md` has: metrics, SERP table, competitor outline table, intent and format verdict, gaps (content and visual), internal sources, and a claims table with verification status.
+`research.md` has: metrics (with sources), SERP table, competitor outline table, intent/format verdict, information-gain sentence, content and visual gaps, internal sources, AI-answer notes, and a claims table. Show a 10-line summary and get the user's go-ahead on the keyword and intent.
