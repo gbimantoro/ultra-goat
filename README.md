@@ -2,7 +2,7 @@
 
 Agent skills, one per subfolder in `skills/`.
 
-> 210 skills. Exported from a Hermes Agent skill profile (user skills, excluding the skills bundled with the Hermes distribution).
+> 211 skills. Exported from a Hermes Agent skill profile (user skills, excluding the skills bundled with the Hermes distribution).
 
 ## Skills
 
@@ -198,6 +198,7 @@ Agent skills, one per subfolder in `skills/`.
 - [schema](skills/schema/SKILL.md) — When the user wants to add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whether some markup is allowed: p...
 - [scroll-world](skills/scroll-world/SKILL.md) — >
 - [selfhosted-workers-deployment](skills/selfhosted-workers-deployment/SKILL.md) — Deploy self-hosted Workers apps to Cloudflare via wrangler.
+- [seo-article-engine](skills/seo-article-engine/SKILL.md) — Keyword-to-published-article pipeline in 21 steps and 6 sub-skills: research, brief, draft, visuals, QA, publish.
 - [seo-audit](skills/seo-audit/SKILL.md) — When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflan...
 - [seo-field-research](skills/seo-field-research/SKILL.md) — Use when gathering SEO/keyword data without paid tools.
 - [seo-geo-aeo](skills/seo-geo-aeo/SKILL.md) — >
