@@ -21,11 +21,12 @@ Keep every integration's artifacts in one folder: `integrations/<slug>/` (`requi
 | 4 | [4-transformation-engine](4-transformation-engine/SKILL.md) | Generate declarative source-to-target mappings and deterministic transformation code + unit tests | Code review + unit tests green |
 | 5 | [5-validation-error-triage](5-validation-error-triage/SKILL.md) | Run deterministic HL7/FHIR validators; triage missing fields, terminology mismatches, and semantic errors | Zero `fatal`/`error` issues on target IG |
 | 6 | [6-testing-workflow-ops](6-testing-workflow-ops/SKILL.md) | Build synthetic edge-case suites, sandbox integration tests, error/ACK handling, monitoring, and cutover runbook | **Human + security approval before execution** |
+| 7 | [7-satusehat-indonesia](7-satusehat-indonesia/SKILL.md) | Indonesia national HIE overlay: SATUSEHAT onboarding, MPI/MSI/KFA, Standar Terminologi v12.0, DICOM Router, KYC, SSRME, BPJS JKN ("No RME, No Klaim") | **UTC +00:00, KPTL/KFA/ICD-IM, SDMK SIP & E-Klaim audit** |
 
 ## Deterministic Tools & References
 
 - [scripts/hl7_inspect.py](scripts/hl7_inspect.py) — deterministic HL7 v2 parser and structural checker (prevents LLM off-by-one field indexing).
-- [scripts/fhir_precheck.py](scripts/fhir_precheck.py) — fast offline FHIR R4/R5 structural, Bundle reference, timestamp, and coding pre-checker (run before official HL7 `validator_cli.jar` / `$validate`).
+- [scripts/fhir_precheck.py](scripts/fhir_precheck.py) — fast offline FHIR R4/R5 structural, Bundle reference, timestamp, coding, and `--satusehat` (UTC, `>= 2014-06-03`, BPJS Invoice/Encounter/ChargeItem) pre-checker (run before official HL7 `validator_cli.jar` / `$validate`).
 - [references/hl7v2-to-fhir-cheatsheet.md](references/hl7v2-to-fhir-cheatsheet.md) — HL7 v2 messages/segments to FHIR R4 mappings and classic edge cases.
 - [references/security-compliance-gates.md](references/security-compliance-gates.md) — PHI handling, de-identification, transport security, and mandatory human gates.
 
@@ -33,10 +34,11 @@ Keep every integration's artifacts in one folder: `integrations/<slug>/` (`requi
 
 - **"Help me scope/analyze a hospital ↔ lab integration from docs/schemas/samples"** → Start at [1-requirements-discovery](1-requirements-discovery/SKILL.md).
 - **"Which FHIR resources and IG profiles do I need?"** → [2-standards-profiles](2-standards-profiles/SKILL.md).
-- **"Map these lab/HMS codes to LOINC / SNOMED / UCUM"** → [3-terminology-mapping](3-terminology-mapping/SKILL.md).
+- **"Map these lab/HMS codes to LOINC / SNOMED / UCUM / KFA / KPTL"** → [3-terminology-mapping](3-terminology-mapping/SKILL.md).
 - **"Convert HL7 v2 (ORU/ADT/ORM) or DB rows to FHIR"** → [4-transformation-engine](4-transformation-engine/SKILL.md) (after running `scripts/hl7_inspect.py`).
 - **"Validate this FHIR payload / debug why it fails IG validation"** → [5-validation-error-triage](5-validation-error-triage/SKILL.md).
 - **"Write integration tests, ACK/DLQ handling, or cutover plan"** → [6-testing-workflow-ops](6-testing-workflow-ops/SKILL.md).
+- **"Integrate SIMRS/SIMPUS/PACS/Lab with SATUSEHAT, KYC, SSRME, DICOM Router, or BPJS Klaim JKN"** → [7-satusehat-indonesia](7-satusehat-indonesia/SKILL.md) (connects all 13 `satusehat-*` skills).
 
 ## Non-Negotiable Guardrails
 

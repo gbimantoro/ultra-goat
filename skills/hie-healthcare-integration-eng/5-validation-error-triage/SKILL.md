@@ -21,8 +21,10 @@ Output: `integrations/<slug>/validation-report.md`.
 - For FHIR JSON resources / Bundles:
   ```bash
   python3 ../scripts/fhir_precheck.py path/to/bundle.json
+  # For Indonesia SATUSEHAT / BPJS-K payloads (enforces UTC +00:00, >= 2014-06-03, Encounter/Account/Invoice/ChargeItem rules):
+  python3 ../scripts/fhir_precheck.py path/to/bundle.json --satusehat
   ```
-  Catches broken JSON, missing FHIR R4 required fields, dangling internal Bundle references, missing `Coding.system`/`code`, `UNVERIFIED` placeholder codes, and invalid ISO-8601 timestamps in milliseconds.
+  Catches broken JSON, missing FHIR R4 required fields, dangling internal Bundle references, missing `Coding.system`/`code`, `UNVERIFIED` placeholder codes, invalid ISO-8601 timestamps, and SATUSEHAT/BPJS-K temporal or linking defects in milliseconds.
 
 ### 2. Authoritative Profile & Terminology Validation (required before sign-off)
 

@@ -89,9 +89,102 @@ def test_fhir_catches_dangling_ref_unverified_code_and_bad_date():
     assert "Invalid FHIR date" in msgs
 
 
+def test_satusehat_valid_bpjs_bundle():
+    bundle = {
+        "resourceType": "Bundle",
+        "type": "transaction",
+        "entry": [
+            {
+                "fullUrl": "urn:uuid:aaaa",
+                "resource": {
+                    "resourceType": "Patient",
+                    "identifier": [{"system": "https://fhir.kemkes.go.id/id/nik", "value": "3171000000000001"}],
+                    "birthDate": "1985-04-12",
+                },
+                "request": {"method": "POST", "url": "Patient"},
+            },
+            {
+                "fullUrl": "urn:uuid:bbbb",
+                "resource": {
+                    "resourceType": "Encounter",
+                    "status": "finished",
+                    "class": {"system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "AMB"},
+                    "account": [{"reference": "Account/acc-1"}],
+                    "period": {"start": "2026-12-03T01:00:00+00:00", "end": "2026-12-03T03:00:00+00:00"},
+                },
+                "request": {"method": "POST", "url": "Encounter"},
+            },
+            {
+                "fullUrl": "urn:uuid:cccc",
+                "resource": {
+                    "resourceType": "ChargeItem",
+                    "status": "billable",
+                    "code": {"coding": [{"system": "http://terminology.kemkes.go.id/CodeSystem/kptl", "code": "10001"}]},
+                    "subject": {"reference": "urn:uuid:aaaa"},
+                    "context": {"reference": "urn:uuid:bbbb"},
+                    "occurrenceDateTime": "2026-12-03T02:00:00+00:00",
+                },
+                "request": {"method": "POST", "url": "ChargeItem"},
+            },
+            {
+                "fullUrl": "urn:uuid:dddd",
+                "resource": {"resourceType": "Invoice", "status": "issued"},
+                "request": {"method": "POST", "url": "Invoice"},
+            },
+        ],
+    }
+    r = precheck_fhir(bundle, satusehat=True)
+    assert r["ok"] and r["warnings"] == 0, r
+
+
+def test_satusehat_catches_wib_offset_and_bpjs_violations():
+    bad = {
+        "resourceType": "Bundle",
+        "type": "transaction",
+        "entry": [
+            {
+                "fullUrl": "urn:uuid:bbbb",
+                "resource": {
+                    "resourceType": "Encounter",
+                    "status": "in-progress",
+                    "class": {"system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "AMB"},
+                    "period": {"start": "2026-12-03T08:00:00+07:00", "end": "2026-12-03T10:00:00+07:00"},
+                },
+                "request": {"method": "POST", "url": "Encounter"},
+            },
+            {
+                "fullUrl": "urn:uuid:cccc",
+                "resource": {
+                    "resourceType": "Observation",
+                    "status": "final",
+                    "code": {"coding": [{"system": "http://loinc.org", "code": "2345-7"}]},
+                    "effectiveDateTime": "2013-01-01T00:00:00+00:00",
+                    "valueQuantity": {"value": 110, "unit": "mg/dL"},
+                },
+                "request": {"method": "POST", "url": "Observation"},
+            },
+            {
+                "fullUrl": "urn:uuid:dddd",
+                "resource": {"resourceType": "Invoice", "status": "issued"},
+                "request": {"method": "POST", "url": "Invoice"},
+            },
+        ],
+    }
+    r = precheck_fhir(bad, satusehat=True)
+    assert not r["ok"]
+    msgs = " | ".join(i["msg"] for i in r["issues"])
+    assert "UTC (+00:00/Z)" in msgs
+    assert "2014-06-03" in msgs
+    assert "Encounter.status = 'finished'" in msgs
+    assert "Encounter.account" in msgs
+    assert "temporal violation" in msgs
+
+
 if __name__ == "__main__":
     test_hl7_ok_and_warns()
     test_hl7_missing_required()
     test_fhir_valid_transaction_bundle()
     test_fhir_catches_dangling_ref_unverified_code_and_bad_date()
+    test_satusehat_valid_bpjs_bundle()
+    test_satusehat_catches_wib_offset_and_bpjs_violations()
     print("All validator tests passed.")

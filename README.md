@@ -143,7 +143,7 @@ Agent skills, one per subfolder in `skills/`.
 - [gsd-workspace](skills/gsd-workspace/SKILL.md) — Manage GSD workspaces — create, list, or remove isolated workspace environments
 - [gsd-workstreams](skills/gsd-workstreams/SKILL.md) — Manage parallel workstreams — list, create, switch, status, progress, complete, and resume
 - [hermes-mcp](skills/hermes-mcp/SKILL.md) — Set up and troubleshoot MCP servers in Hermes Agent.
-- [hie-healthcare-integration-eng](skills/hie-healthcare-integration-eng/SKILL.md) — Healthcare Integration Engineer (HIE) workflow with 6 sub-skills and deterministic HL7 v2/FHIR precheck validators: requirements & discovery, standards/IG profiles, LOINC/SNOMED/UCUM terminology mapping, deterministic transforms, validation & error triage, testing & ops.
+- [hie-healthcare-integration-eng](skills/hie-healthcare-integration-eng/SKILL.md) — Healthcare Integration Engineer (HIE) workflow with 7 sub-skills (incl. SATUSEHAT Indonesia / BPJS-K overlay connecting all 13 satusehat-* skills) and deterministic HL7 v2/FHIR + --satusehat precheck validators.
 - [huggingface-hub](skills/huggingface-hub/SKILL.md) — HuggingFace hf CLI: search/download/upload models, datasets.
 - [i-have-adhd](skills/i-have-adhd/SKILL.md) — Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, gi...
 - [image](skills/image/SKILL.md) — When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photogr...

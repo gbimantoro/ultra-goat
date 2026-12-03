@@ -18,6 +18,7 @@ Inputs: `discovery.md`, `profile-selection.md`. Output: `integrations/<slug>/ter
 | Diagnoses | ICD-10 / ICD-10-CM / ICD-11 | `http://hl7.org/fhir/sid/icd-10` (or `-cm` / `http://id.who.int/icd/release/11/mms`) |
 | Units of measure | UCUM | `http://unitsofmeasure.org` |
 | Medications | RxNorm (US) / local national (e.g. KFA ID, dm+d UK) | `http://www.nlm.nih.gov/research/umls/rxnorm` (or IG-mandated URI) |
+| Billing procedures & services (Indonesia SATUSEHAT) | KPTL (mapped from ICD-9-CM v2.0) | See [7-satusehat-indonesia](../7-satusehat-indonesia/SKILL.md) (`Standar Terminologi v12.0`, `ICD-IM`, `LOINC X099080+`, `KFA`) |
 | HL7 v2 / FHIR administrative & status tables | HL7 Terminology (THO) | `http://terminology.hl7.org/CodeSystem/...` |
 
 ## Workflow
