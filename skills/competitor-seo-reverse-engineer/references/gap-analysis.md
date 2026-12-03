@@ -46,7 +46,7 @@ Competitor Top Pages → Keyword Research → Your Search Console → Unconteste
 ## URL Patterns That Signal Content Gaps
 
 - `/signup/*` → Conversion page gaps
-- `/blog/*` → Content topic gaps  
+- `/blog/*` → Content topic gaps
 - `/products/*` → Product comparison gaps
 - `/guides/*` → Tutorial gaps
 - `/compare/*` → Direct competitor gaps

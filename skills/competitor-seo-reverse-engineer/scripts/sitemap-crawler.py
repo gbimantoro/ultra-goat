@@ -3,7 +3,7 @@
 Competitor Sitemap Crawler
 Implements the viral SEO reverse-engineering strategy:
 1. Parse competitor sitemap.xml
-2. Extract all URLs with lastmod dates  
+2. Extract all URLs with lastmod dates
 3. Output to CSV for content calendar planning
 
 Usage: sitemap-crawler.py <sitemap_url> > output.csv

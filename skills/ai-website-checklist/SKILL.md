@@ -1,8 +1,9 @@
 ---
 name: ai-website-checklist
-description: 8-pillar audit and launch-readiness checklist for websites, landing pages, and funnels covering conversion architecture, forms/CRM follow-up, analytics and attribution, technical SEO, AI agent and generative search readiness (llms.txt, JSON-LD, AI crawlers), accessibility, security/performance, and cutover verification. Use when auditing a site or funnel, running pre/post-launch QA or a migration, or checking readiness for LLM crawlers and AI answer engines. Findings are prioritized P0/P1/P2.
+description: Audit, plan, or verify a website launch or redesign using a comprehensive checklist covering core pages, conversion flows, CRM follow-up, analytics tracking, technical SEO, AI agent readiness (llms.txt, structured data, crawlability), accessibility, security, and launch QA. Use when the user asks to audit a website, prepare a website launch checklist, review a landing page or funnel before going live, check AI/GEO/AIO readiness, or verify tracking, SEO, and CRM integrations.
+file_names:
+    - SKILL.md
 ---
-
 # AI Website Checklist
 
 A structured audit and launch-readiness framework for modern websites, landing pages, and digital funnels. Covers conversion architecture, CRM automation, tracking, SEO, AI search/agent discoverability, accessibility, security, and cutover verification.

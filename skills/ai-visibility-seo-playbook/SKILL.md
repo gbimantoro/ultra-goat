@@ -1,9 +1,10 @@
 ---
 name: ai-visibility-seo-playbook
-description: Ranked five-tier (S/A/B/C/D) playbook of 232 SEO and AI visibility (GEO/AEO) tactics for winning Google rankings and citations in AI answers. Use when planning an SEO/GEO roadmap, working a specific growth lever (commercial pages, information gain, internal links, digital PR, programmatic SEO), mining Search Console data for quick wins, or auditing why competitors get recommended by AI instead of the brand.
+description: Ranked S-to-D tier SEO and AI visibility playbook (232 tactics behind 170,000 AI mentions) for growing organic search traffic and AI answer citations. Use when the user asks to plan SEO or GEO/AEO growth, increase AI mentions and citations, prioritize SEO tactics by impact tier, analyze Search Console opportunities, build high-converting commercial pages, add information gain, earn backlinks and digital PR, or audit AI recommendation gaps.
+file_names:
+    - SKILL.md
 ---
-
-# AI Visibility SEO Playbook
+# ai-visibility-seo-playbook
 
 A ranked, five-tier execution playbook (S, A, B, C, and D tiers) covering 232 proven SEO and AI visibility tactics designed to win both Google rankings and citations inside AI answers.
 

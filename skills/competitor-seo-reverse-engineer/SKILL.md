@@ -1,16 +1,15 @@
 ---
 name: competitor-seo-reverse-engineer
-description: "Crawl competitor sitemap, find keyword gaps. Generate content calendar."
+description: Crawl competitor sitemap, find keyword gaps. Generate content calendar. Use when reverse-engineering competitor SEO strategies, discovering competitor pages via sitemap.xml, finding keyword gaps, or building a prioritized content calendar.
 version: 1.0.0
+file_names:
+    - SKILL.md
+    - references/gap-analysis.md
+    - scripts/sitemap-crawler.py
 author: Hermes Agent
 license: MIT
 tags: [seo, competitor, ahrefs, content-calendar, keyword-gap, sitemap]
-metadata:
-  hermes:
-    tags: [seo, competitor, marketing]
-    related_skills: [competitor-analysis, marketing/seo-audit]
 ---
-
 # Competitor SEO Reverse-Engineer
 
 Reverse-engineer competitor SEO strategy using a 3-step automated workflow. This skill implements the viral TikTok/X method:
@@ -30,7 +29,7 @@ Use this skill when:
 
 **Connect one of these SEO connectors in Claude:**
 - **Ahrefs** (recommended): Requires Ahrefs API token
-- **Moz**: Requires Moz Access ID + Secret Key  
+- **Moz**: Requires Moz Access ID + Secret Key
 - **SearchConsole**: Requires GSC property verification
 
 ## Setup
@@ -106,7 +105,7 @@ date,topic,keyword,intent,content_type,url,status
 # Full competitor reverse-engineer
 seo competitor-analyze https://competitor.com
 
-# Just sitemap discovery  
+# Just sitemap discovery
 seo sitemap-crawl https://competitor.com/sitemap.xml
 
 # Keyword gap analysis
@@ -141,7 +140,7 @@ After generating calendar:
 # Verify no duplicate topics
 csvsql "SELECT topic, count(*) FROM content_calendar GROUP BY topic HAVING count > 1"
 
-# Verify unique keywords  
+# Verify unique keywords
 csvsql "SELECT keyword, count(*) FROM content_calendar GROUP BY keyword HAVING count > 1"
 ```
 
