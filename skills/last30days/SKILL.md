@@ -9,69 +9,7 @@ repository: https://github.com/mvanhorn/last30days-skill
 author: mvanhorn
 license: MIT
 user-invocable: true
-metadata:
-  openclaw:
-    emoji: "📰"
-    requires:
-      env: []
-      optionalEnv:
-        - SCRAPECREATORS_API_KEY
-        - OPENAI_API_KEY
-        - XAI_API_KEY
-        - X_BEARER_TOKEN
-        - OPENROUTER_API_KEY
-        - PERPLEXITY_API_KEY
-        - PARALLEL_API_KEY
-        - BRAVE_API_KEY
-        - APIFY_API_TOKEN
-        - AUTH_TOKEN
-        - CT0
-        - BSKY_HANDLE
-        - BSKY_APP_PASSWORD
-        - TRUTHSOCIAL_TOKEN
-        - XIAOHONGSHU_API_BASE
-      bins:
-        - node
-        - python3
-    primaryEnv: SCRAPECREATORS_API_KEY
-    files:
-      - "scripts/*"
-      - "references/*"
-    homepage: https://github.com/mvanhorn/last30days-skill
-    tags:
-      - research
-      - deep-research
-      - reddit
-      - x
-      - twitter
-      - youtube
-      - tiktok
-      - instagram
-      - linkedin
-      - hackernews
-      - devto
-      - v2ex
-      - juejin
-      - polymarket
-      - digg
-      - bluesky
-      - truthsocial
-      - xiaohongshu
-      - rednote
-      - trends
-      - recency
-      - news
-      - citations
-      - multi-source
-      - social-media
-      - analysis
-      - web-search
-      - hiring-signals
-      - ai-skill
-      - clawhub
 ---
-
-
 # last30days v4.9.0: Research Any Topic from the Last 30 Days
 
 ## Skill contract

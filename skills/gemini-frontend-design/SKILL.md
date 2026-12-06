@@ -2,12 +2,7 @@
 name: gemini-frontend-design
 description: Design and build polished websites and web apps tailored to the brief. Use when creating or redesigning web interfaces, covering layout, color, typography, custom imagery, and motion.
 license: Apache-2.0
-metadata:
-  author: Google Gemini
-  origin: gemini-original
-  version: "1.0.0"
 ---
-
 # Gemini Frontend Design
 
 Strong web design commits to an unmistakable visual point of view, opens with a
